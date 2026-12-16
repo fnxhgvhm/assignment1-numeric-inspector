@@ -1,6 +1,7 @@
 # Assignment 1: Numeric Data Inspector (x86-64 NASM)
 
 **Student:** Omarova Zhanel
+
 **Group:** IT-2605
 
 ---
@@ -111,34 +112,34 @@ In 64 bits all the upper bits are 1, so `signed_number` is `0xFFFFFFFFFFFFFFDB`.
 ## Data Representation Analysis
 
 **1. What is the difference between binary, decimal, and hexadecimal?**
-The main difference is the number system they use. Binary uses only the digits 0 and 1 (base 2), decimal uses the digits 0-9 (base 10), and hexadecimal uses 0-9 and A-F (base 16).
+They are different number systems. Binary uses only the digits 0 and 1 (base 2), decimal uses digits 0-9 (base 10), and hexadecimal uses digits 0-9 and A-F (base 16). Computers work with binary, but hexadecimal is often easier for people to read.
 
 **2. Convert 42 to binary and hexadecimal.**
-Divide by 2 and keep the remainders: 42→21 (0), 21→10 (1), 10→5 (0), 5→2 (1), 2→1 (0), 1→0 (1). Read from the last remainder to the first: `101010`, or `0010 1010` as a byte. For hexadecimal, 42 = 2×16 + 10, so it is `0x2A`.
+To convert 42 to binary, I divide it by 2 and write down the remainders. Reading the remainders from the last to the first gives `101010`, or `00101010` in 8 bits. To get hexadecimal, I divide 42 by 16: 42 = 2 × 16 + 10, and 10 is A in hexadecimal, so the result is `0x2A`.
 
 **3. How many bits are in a byte, word, doubleword and quadword?**
-8, 16, 32 and 64 bits.
+A byte has 8 bits, a word has 16 bits, a doubleword has 32 bits, and a quadword has 64 bits.
 
 **4. What is the difference between signed and unsigned integers?**
-Unsigned integers are zero or positive. Signed integers can also be negative, and the highest bit shows the sign. With 8 bits, unsigned values are 0 to 255 and signed values are -128 to 127. The bits in memory can be the same; the instructions decide how to read them (for example `DIV` is unsigned and `IDIV` is signed).
+Unsigned integers can only have zero or positive values. Signed integers can also be negative. For example, with 8 bits, an unsigned number can be from 0 to 255, while a signed number can be from -128 to 127.
 
 **5. How is a negative integer represented using two's complement?**
-Write the positive number in binary, invert every bit and add 1. For example, -37 becomes `1101 1011`. This makes calculations with negative numbers easier because the processor can use the same `ADD` and `SUB` instructions.
+First, I write the positive number in binary. Then I change all 0s to 1s and all 1s to 0s, and add 1 to the result. For example, -37 is represented as `11011011` using 8 bits.
 
 **6. Why does x86-64 use little-endian byte ordering?**
-Mainly for compatibility with earlier Intel processors, which already used it. It also has a practical benefit: the address of a value is also the address of its lowest part, so the lowest byte, word or doubleword can be read from the same address. For `qword_value`, the bytes in memory are `88 77 66 55 44 33 22 11`.
+In little-endian format, the least significant byte (the smallest part) of a number is stored first, at the lowest address. For example, the value `0x1122334455667788` is stored as `88 77 66 55 44 33 22 11`. This format is used by x86-64 processors because of compatibility with earlier Intel processors.
 
 **7. What is the difference between a CPU register and a memory location?**
-A register is inside the CPU, has a name (`RAX`, `R8`), is very fast, and there are only a few of them. A memory location is in RAM, is identified by an address, is slower, and there are billions of them.
+Registers are small storage places inside the CPU. They are very fast and are used when the processor needs to work with data. Memory stores variables and other information. It has much more space than registers, but accessing it is slower.
 
 **8. What happens when a value is loaded into a 64-bit register using `MOVZX`?**
-The smaller value is copied into the low bits of the register and all the upper bits are filled with zeros. After `movzx r8, byte [byte_value]`, `R8` is `0x000000000000002A`.
+`MOVZX` copies a smaller value into a bigger register and fills the remaining bits with zeros. For example, if I load `0x2A` using `MOVZX`, the full 64-bit register will contain `0x000000000000002A`.
 
 **9. What is the difference between `MOV` and `MOVZX`?**
-`MOV` copies data between operands of the same size. `MOVZX` copies a smaller operand (8 or 16 bits) into a larger register and adds zeros. There is no `MOVZX` from 32 to 64 bits because writing a 32-bit register with `MOV` (such as `R10D`) already clears the upper 32 bits.
+`MOV` simply copies a value from one place to another, and both operands have the same size. `MOVZX` also copies a value, but the source is smaller than the destination, so the extra bits are filled with zeros. For example, `MOVZX` can load an 8-bit or 16-bit value into a 64-bit register.
 
 **10. What is the role of the instruction pointer and general-purpose registers?**
-The instruction pointer `RIP` holds the address of the next instruction. The CPU fetches that instruction, decodes it, executes it and moves `RIP` forward (jumps, calls and returns change it to another address). General-purpose registers hold the data, addresses and results that the instructions work with.
+The instruction pointer (`RIP`) keeps the address of the next instruction that the CPU needs to execute. General-purpose registers, such as `RAX` and `RCX`, are used to store values, addresses and calculation results while the program is running.
 
 ## D. Implementation and Results
 
