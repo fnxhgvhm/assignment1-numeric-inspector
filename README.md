@@ -7,9 +7,9 @@
 
 ## A. Project Overview
 
-This assignment practises the basics of x86-64 assembly: data declaration, data representation, data transfer and arithmetic.
+In this assignment, I worked with the basics of x86-64 assembly, including variables, data representation, moving values and basic calculations.
 
-The **Numeric Data Inspector** is a small program that shows how values of different sizes are stored in memory and how the processor works with them in registers.
+I created a small program called the **Numeric Data Inspector** to see how different values are stored in memory and how they are used in CPU registers.
 
 Implemented functionality:
 
@@ -41,7 +41,7 @@ The program has no input or output. Its correctness is checked in the SASM debug
 | `section .bss` | Reserved space without an initial value (copies and results) |
 | `section .text` | The instructions of the program |
 
-The constant `MULTIPLIER equ 3` is written outside the sections because it takes no memory.
+I also declared a constant called `MULTIPLIER` with the value 3. It does not take up space in memory.
 
 ### Entry point
 
@@ -51,7 +51,7 @@ The constant `MULTIPLIER equ 3` is written outside the sections because it takes
 
 ### Registers and memory
 
-Memory holds the variables. Registers are small, fast storage inside the CPU where the work is done. The program loads a value from memory into a register, calculates, and writes the result back to memory.
+Variables are stored in memory, while registers are used by the CPU to work with these values. The program loads a value from memory into a register, calculates, and writes the result back to memory.
 
 | Register | Use |
 |---|---|
@@ -111,7 +111,7 @@ In 64 bits all the upper bits are 1, so `signed_number` is `0xFFFFFFFFFFFFFFDB`.
 ## Data Representation Analysis
 
 **1. What is the difference between binary, decimal, and hexadecimal?**
-They differ in their base. Binary has base 2 (digits 0-1) and matches how the hardware stores bits. Decimal has base 10 (digits 0-9) and is what people normally use. Hexadecimal has base 16 (digits 0-9 and A-F). One hex digit equals exactly 4 bits, so it is a short way to write binary.
+The main difference is the number system they use. Binary uses only the digits 0 and 1 (base 2), decimal uses the digits 0-9 (base 10), and hexadecimal uses 0-9 and A-F (base 16).
 
 **2. Convert 42 to binary and hexadecimal.**
 Divide by 2 and keep the remainders: 42→21 (0), 21→10 (1), 10→5 (0), 5→2 (1), 2→1 (0), 1→0 (1). Read from the last remainder to the first: `101010`, or `0010 1010` as a byte. For hexadecimal, 42 = 2×16 + 10, so it is `0x2A`.
@@ -123,7 +123,7 @@ Divide by 2 and keep the remainders: 42→21 (0), 21→10 (1), 10→5 (0), 5→2
 Unsigned integers are zero or positive. Signed integers can also be negative, and the highest bit shows the sign. With 8 bits, unsigned values are 0 to 255 and signed values are -128 to 127. The bits in memory can be the same; the instructions decide how to read them (for example `DIV` is unsigned and `IDIV` is signed).
 
 **5. How is a negative integer represented using two's complement?**
-Write the positive number in binary, invert every bit and add 1. For example, -37 becomes `1101 1011`. The advantage is that the same `ADD` and `SUB` instructions work for positive and negative numbers.
+Write the positive number in binary, invert every bit and add 1. For example, -37 becomes `1101 1011`. This makes calculations with negative numbers easier because the processor can use the same `ADD` and `SUB` instructions.
 
 **6. Why does x86-64 use little-endian byte ordering?**
 Mainly for compatibility with earlier Intel processors, which already used it. It also has a practical benefit: the address of a value is also the address of its lowest part, so the lowest byte, word or doubleword can be read from the same address. For `qword_value`, the bytes in memory are `88 77 66 55 44 33 22 11`.
@@ -152,7 +152,7 @@ The instruction pointer `RIP` holds the address of the next instruction. The CPU
 | `mov r11, qword [qword_value]` | loads 8 bytes |
 | `mov byte [stored_byte], r8b` | stores the low byte of `R8` in memory |
 
-A **register operand** (`r8b`, `rax`) is a value inside the CPU. A **memory operand** is written in square brackets (`[stored_byte]`) and means "the data at this address". `MOV` cannot copy directly from memory to memory, so a register is used in between.
+A **register operand** (`r8b`, `rax`) is located inside the CPU. When I use square brackets around a variable name (`[stored_byte]`), I am accessing its value in memory, which is a **memory operand**. `MOV` cannot copy directly from memory to memory, so a register is used in between.
 
 ### Arithmetic instructions
 
@@ -164,7 +164,7 @@ A **register operand** (`r8b`, `rax`) is a value inside the CPU. A **memory oper
 | Unsigned division | `div rcx` | divides `RDX:RAX` by `RCX`; quotient in `RAX`, remainder in `RDX` |
 | Signed addition | `add rax, rcx` | -37 + 8 = -29 |
 
-Before `DIV`, `RDX` must be cleared with `xor edx, edx`, because it is the upper half of the dividend. A wrong value there gives a wrong result or a divide error.
+Before using `DIV`, I had to clear `RDX` with `XOR EDX, EDX`, because `DIV` divides the 128-bit value `RDX:RAX` and `RDX` is its upper half. If it contains a leftover value, the result is wrong or the program can crash.
 
 ### Expected and actual results
 
@@ -221,6 +221,6 @@ Source file: `src/numeric_inspector.asm`
 
 ## F. Reflection
 
-This was my first time working with assembly language. Before this, I studied Python in computer science lessons at school and C++ in the first trimester. In this assignment I learned that assembly works in very small steps. The processor takes a value from memory into a register, calculates with it and puts the result back into memory. I think of memory as a cupboard where the data is kept and of registers as the hands of the processor. Instructions such as `MOV` and `ADD` say what to do with the values.
+This was my first time working with assembly language. Before this assignment, I had studied Python and C++, so I was more used to writing code where many things happen automatically. In assembly, I had to control almost every step myself. I learned how memory stores variables, how registers hold values temporarily, and how instructions like `MOV` copy data from memory to registers so the CPU can work with it. After calculations, the results are stored back in memory. The most difficult part for me was understanding how everything worked together, especially when using the SASM debugger and checking the values in registers and memory.
 
-At first it was hard for me to understand what was happening, especially in the debugger and the memory window, where I had to set breakpoints and choose the size and format of each variable. There I could see the registers change, -29 written as `0xFFFFFFFFFFFFFFE3` and the bytes of `qword_value` stored in reverse order. The main difference from Python and C++ is that in those languages one line is enough to add two numbers, but in assembly I need several instructions and have to choose the registers and sizes myself.
+Compared to Python and C++, assembly requires much more attention to details. For example, I had to choose the correct register size, use `MOVZX` for smaller values and clear `RDX` before division. In Python or C++, I can simply write a calculation, but in assembly I need to tell the processor exactly which operations to perform and where to store the results. During this assignment, I also learned how negative numbers are represented using two's complement and how little-endian stores bytes in memory. At first, these concepts were confusing, but checking them in the debugger helped me understand them better.
