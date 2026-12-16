@@ -209,16 +209,16 @@ Source file: `src/numeric_inspector.asm`
 2. Open **Settings → Settings → Build**, choose assembler **NASM** and mode **x64**.
 3. Open `src/numeric_inspector.asm`.
 4. Choose **Build and run**. The program prints nothing and finishes normally.
-5. To verify, set breakpoints by clicking next to line numbers **62**, **88** and **96**, then start **Debug**.
+5. To verify, set breakpoints by clicking next to line numbers **53**, **80** and **88**, then start **Debug**.
 6. Turn on the register and memory windows from the **Debug** menu.
 7. In the memory window, add the variable names with the matching size (`b`, `w`, `d`, `q`). To see the byte order, add `qword_value` as hexadecimal, size `b`, array size 8.
 8. Use **Continue** to move between breakpoints.
 
 | Breakpoint | What to check |
 |---|---|
-| Line 62 | `R8`-`R11`, `RAX`, `RCX` hold the loaded values |
-| Line 88 | `RAX` = 15, `RDX` = 5 |
-| Line 96 | all memory variables; `RAX` = -29 |
+| Line 53 | `R8`-`R11`, `RAX`, `RCX` hold the loaded values |
+| Line 80 | `RAX` = 15, `RDX` = 5 |
+| Line 88 | all memory variables; `RAX` = -29 |
 
 ## F. Reflection
 
