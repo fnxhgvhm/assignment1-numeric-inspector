@@ -1,0 +1,9 @@
+*.o
+*.obj
+*.exe
+*.lst
+*.out
+*.swp
+*~
+.DS_Store
+Thumbs.db
